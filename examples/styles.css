@@ -1,0 +1,75 @@
+/* Main styles */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.container .header {
+  background-color: #3b82f6;
+  color: #ffffff;
+  padding: 20px;
+}
+
+.container .header .logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.container .header .nav {
+  display: flex;
+  gap: 16px;
+}
+
+.button {
+  background-color: #3b82f6;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #2563eb;
+}
+
+.button:active {
+  background-color: #1d4ed8;
+}
+
+.button.secondary {
+  background-color: #6b7280;
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px;
+}
+
+.card-title {
+  font-size: 18px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.card-body {
+  color: #4b5563;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .container .header .nav {
+    flex-direction: column;
+  }
+  
+  .button {
+    width: 100%;
+  }
+}

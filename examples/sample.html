@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录表单</title>
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .form-title {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #666;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .form-group input:focus {
+      border-color: #409eff;
+      outline: none;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #409eff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    
+    .submit-btn:hover {
+      background-color: #66b1ff;
+    }
+    
+    .error-message {
+      color: #f56c6c;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    
+    .forgot-password {
+      text-align: right;
+      margin-top: 10px;
+    }
+    
+    .forgot-password a {
+      color: #409eff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2 class="form-title">用户登录</h2>
+    <form id="loginForm" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="username">用户名</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          placeholder="请输入用户名"
+          required
+        >
+        <div class="error-message" id="usernameError"></div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">密码</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="请输入密码"
+          required
+        >
+        <div class="error-message" id="passwordError"></div>
+      </div>
+      
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="remember" name="remember">
+          记住我
+        </label>
+      </div>
+      
+      <button type="submit" class="submit-btn">登录</button>
+      
+      <div class="forgot-password">
+        <a href="#" onclick="handleForgotPassword(event)">忘记密码？</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // 表单提交处理
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+      
+      // 简单验证
+      if (!username) {
+        document.getElementById('usernameError').textContent = '请输入用户名';
+        return;
+      }
+      
+      if (!password) {
+        document.getElementById('passwordError').textContent = '请输入密码';
+        return;
+      }
+      
+      // 清除错误信息
+      document.getElementById('usernameError').textContent = '';
+      document.getElementById('passwordError').textContent = '';
+      
+      // 模拟登录请求
+      console.log('登录信息:', { username, password, remember });
+      alert('登录成功！');
+    }
+    
+    // 忘记密码处理
+    function handleForgotPassword(event) {
+      event.preventDefault();
+      alert('跳转到忘记密码页面');
+    }
+    
+    // 输入框获得焦点时清除错误
+    document.getElementById('username').addEventListener('focus', function() {
+      document.getElementById('usernameError').textContent = '';
+    });
+    
+    document.getElementById('password').addEventListener('focus', function() {
+      document.getElementById('passwordError').textContent = '';
+    });
+  </script>
+</body>
+</html>
