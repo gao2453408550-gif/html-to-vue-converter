@@ -1,15 +1,15 @@
 {
   "name": "html-to-vue-converter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A powerful tool to convert HTML/Vue files to Vue3 + TypeScript + Element Plus components, with CSS to SCSS conversion support",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.js"
     },
     "./cli": {
       "import": "./dist/cli/index.mjs",
@@ -47,7 +47,7 @@
     "vue-converter",
     "html-to-vue"
   ],
-  "author": "Your Name <your.email@example.com>",
+  "author": "glw <gao2453408550@gmail.com>",
   "license": "MIT",
   "files": [
     "dist",
@@ -83,12 +83,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/your-username/html-to-vue-converter.git"
+    "url": "git+https://github.com/gao2453408550-gif/html-to-vue-converter.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/html-to-vue-converter/issues"
+    "url": "https://github.com/gao2453408550-gif/html-to-vue-converter/issues"
   },
-  "homepage": "https://github.com/your-username/html-to-vue-converter#readme",
+  "homepage": "https://github.com/gao2453408550-gif/html-to-vue-converter#readme",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
